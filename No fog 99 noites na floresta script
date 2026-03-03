@@ -1,0 +1,22 @@
+local lighting = game:GetService("Lighting")
+
+local function clearFog()
+    lighting.FogEnd = 9e9
+    lighting.FogStart = 0
+    local atmosphere = lighting:FindFirstChildOfClass("Atmosphere")
+    if atmosphere then atmosphere:Destroy() end
+end
+
+task.spawn(function()
+    while true do
+        clearFog()
+        task.wait(5)
+    end
+end)
+
+lighting.ChildAdded:Connect(function(v)
+    if v:IsA("Atmosphere") or v:IsA("Clouds") then
+        v:Destroy()
+    end
+end)
+
